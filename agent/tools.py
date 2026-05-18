@@ -97,7 +97,8 @@ def _route_command(parts: list[str]) -> str:
             return f"describe {resource} is not supported in mock mode"
 
     elif verb == "logs":
-        pod_name = parts[1] if len(parts) > 1 else ""
+        filtered = [p for p in parts[1:] if not p.startswith("-")]
+        pod_name = filtered[0] if filtered else ""
         ns = _extract_namespace(parts) or "default"
         return _mock.get_logs(pod_name, ns)
 
