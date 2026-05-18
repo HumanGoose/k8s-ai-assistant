@@ -70,7 +70,7 @@ def chunk_collection(collection: dict) -> list[dict]:
             {json.dumps(pod_events, indent=2, default=str)}
 
             --- LOGS ---
-            {' '.join(pod_logs)[:2000]}
+            {' '.join(pod_logs)[:500]}
             """.strip()
             
         chunks.append({

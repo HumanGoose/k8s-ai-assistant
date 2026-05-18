@@ -1,5 +1,7 @@
+import os
 import uuid
 import ollama
+from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 from rich.console import Console
@@ -66,7 +68,11 @@ def run_ingestion():
     console.print("[bold cyan]Starting Korrupt ingestion pipeline[/bold cyan]")
 
     # Connect to Qdrant
-    client = QdrantClient("localhost", port=6333)
+    load_dotenv()
+    client = QdrantClient(
+        url=os.getenv("QDRANT_URL"),
+        api_key=os.getenv("QDRANT_API_KEY")
+    )
     console.print("[green]Connected to Qdrant[/green]")
 
     # Setup collection
